@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/paper" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp" android:gravity="center"
+        android:focusable="true" android:focusableInTouchMode="true">
+
+        <LinearLayout android:id="@+id/setup" android:orientation="vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="36dp" android:layout_height="36dp"
+                    android:src="@drawable/ic_tempo" android:importantForAccessibility="no"/>
+                <TextView style="@style/Headline" android:text="@string/app_name" android:textSize="23sp"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="10dp" android:gravity="start"/>
+                <Button android:id="@+id/about" android:text="@string/about"
+                    style="@style/Secondary" android:layout_width="wrap_content" android:textSize="14sp"/>
+            </LinearLayout>
+            <TextView style="@style/Headline" android:layout_marginTop="24dp" android:gravity="start"
+                android:text="@string/settings"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" android:orientation="horizontal">
+                <Button android:id="@+id/preset1" style="@style/Preset" android:text="@string/p1" android:contentDescription="@string/p1_label"/>
+                <Button android:id="@+id/preset2" style="@style/Preset" android:text="@string/p2" android:contentDescription="@string/p2_label"
+                    android:layout_marginStart="10dp" android:layout_marginEnd="10dp"/>
+                <Button android:id="@+id/preset3" style="@style/Preset" android:text="@string/p3" android:contentDescription="@string/p3_label"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" android:orientation="vertical" android:background="@drawable/surface"
+                android:paddingStart="14dp" android:paddingEnd="14dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingTop="12dp" android:paddingBottom="12dp">
+                    <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
+                        android:gravity="start" android:labelFor="@+id/work" android:textColor="@color/ink"
+                        android:text="@string/work_label"/>
+                    <Button android:id="@+id/workMinus" style="@style/Step" android:text="@string/minus"/>
+                    <EditText android:id="@id/work" android:layout_width="72dp" android:layout_height="52dp"
+                        android:gravity="center" android:textSize="21sp" android:textStyle="bold"
+                        android:inputType="number" android:padding="0dp" android:selectAllOnFocus="true"
+                        android:imeOptions="actionNext"/>
+                    <Button android:id="@+id/workPlus" style="@style/Step" android:text="@string/plus"/>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/track"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingTop="12dp" android:paddingBottom="12dp">
+                    <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
+                        android:gravity="start" android:labelFor="@+id/rest" android:textColor="@color/ink"
+                        android:text="@string/rest_label"/>
+                    <Button android:id="@+id/restMinus" style="@style/Step" android:text="@string/minus"/>
+                    <EditText android:id="@id/rest" android:layout_width="72dp" android:layout_height="52dp"
+                        android:gravity="center" android:textSize="21sp" android:textStyle="bold"
+                        android:inputType="number" android:padding="0dp" android:selectAllOnFocus="true"
+                        android:imeOptions="actionNext"/>
+                    <Button android:id="@+id/restPlus" style="@style/Step" android:text="@string/plus"/>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/track"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingTop="12dp" android:paddingBottom="12dp">
+                    <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
+                        android:gravity="start" android:labelFor="@+id/rounds" android:textColor="@color/ink"
+                        android:text="@string/rounds"/>
+                    <Button android:id="@+id/roundsMinus" style="@style/Step" android:text="@string/minus"/>
+                    <EditText android:id="@id/rounds" android:layout_width="72dp" android:layout_height="52dp"
+                        android:gravity="center" android:textSize="21sp" android:textStyle="bold"
+                        android:inputType="number" android:padding="0dp" android:selectAllOnFocus="true"
+                        android:imeOptions="actionDone"/>
+                    <Button android:id="@+id/roundsPlus" style="@style/Step" android:text="@string/plus"/>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:id="@+id/error" style="@style/Caption" android:text="@string/invalid"
+                android:layout_marginTop="10dp" android:textColor="#AA3011" android:accessibilityLiveRegion="polite"/>
+            <CheckBox android:id="@+id/sound" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:minHeight="48dp" android:textSize="16sp" android:text="@string/sound" android:layout_marginTop="12dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginTop="16dp" android:gravity="center_vertical">
+                <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
+                    android:gravity="start" android:text="@string/total"/>
+                <TextView style="@style/Headline" android:id="@+id/total" android:layout_width="wrap_content" android:textSize="26sp"/>
+            </LinearLayout>
+            <Button style="@style/Primary" android:id="@+id/start" android:layout_marginTop="14dp" android:text="@string/start"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/session" android:orientation="vertical" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView style="@style/Headline" android:id="@+id/round"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="288dp" android:layout_marginTop="32dp">
+                <com.evstigneev.intervaltimer.TimerRing android:id="@+id/ring"
+                    android:layout_width="match_parent" android:layout_height="match_parent"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_gravity="center" android:orientation="vertical">
+                    <TextView style="@style/Caption" android:id="@+id/phase" android:textStyle="bold"
+                        android:textColor="@color/ink" android:textSize="21sp"/>
+                    <TextView style="@style/Headline" android:id="@+id/time"
+                        android:fontFamily="sans-serif-medium" android:textStyle="normal" android:textSize="64sp"/>
+                </LinearLayout>
+            </FrameLayout>
+            <TextView style="@style/Caption" android:id="@+id/next" android:layout_marginTop="24dp"/>
+            <Button style="@style/Primary" android:id="@+id/pause" android:layout_marginTop="36dp" android:text="@string/pause"/>
+            <Button style="@style/Secondary" android:id="@+id/stop" android:layout_marginTop="8dp" android:text="@string/stop"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/result" android:orientation="vertical" android:gravity="center"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone">
+            <ImageView android:layout_width="64dp" android:layout_height="64dp"
+                android:src="@drawable/ic_tempo" android:importantForAccessibility="no"/>
+            <TextView style="@style/Headline" android:layout_marginTop="28dp" android:text="@string/finished"/>
+            <TextView style="@style/Caption" android:id="@+id/details" android:layout_marginTop="20dp" android:lineSpacingExtra="6dp"/>
+            <Button style="@style/Primary" android:id="@+id/again" android:layout_marginTop="44dp" android:text="@string/again"/>
+            <Button style="@style/Secondary" android:id="@+id/edit" android:layout_marginTop="8dp" android:text="@string/edit"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,11 @@
+<resources>
+    <color name="paper">#F5F5EF</color>
+    <color name="ink">#17251F</color>
+    <color name="soft">#52615B</color>
+    <color name="track">#E3E7DF</color>
+    <color name="work">#E54B20</color>
+    <color name="rest">#00846E</color>
+    <color name="white">#FFFFFF</color>
+    <color name="muted">#E7EBE4</color>
+    <color name="highlight">#FFFFFB</color>
+</resources>
