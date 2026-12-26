@@ -14,7 +14,7 @@
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="288dp" android:layout_height="288dp"
                     android:layout_gravity="center"
-                    android:indeterminate="false" android:max="1000"
+                    android:indeterminate="false" android:max="10000"
                     android:progressDrawable="@drawable/timer_ring"
                     android:importantForAccessibility="no"/>
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"

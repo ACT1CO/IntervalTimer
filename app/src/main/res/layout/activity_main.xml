@@ -14,10 +14,12 @@
                     android:src="@drawable/ic_tempo" android:importantForAccessibility="no"/>
                 <TextView style="@style/Headline" android:text="@string/app_name" android:textSize="23sp"
                     android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="10dp" android:gravity="start"/>
-                <Button android:id="@+id/about" android:text="@string/about"
-                    style="@style/Secondary" android:layout_width="wrap_content" android:textSize="14sp"/>
+                <com.evstigneev.intervaltimer.SkySwitch
+                    android:id="@+id/themeSwitch"
+                    android:layout_width="130dp" android:layout_height="52dp"
+                    android:contentDescription="@string/dark_mode"/>
             </LinearLayout>
-            <TextView style="@style/Headline" android:layout_marginTop="24dp" android:gravity="start"
+            <TextView style="@style/Headline" android:layout_marginTop="20dp" android:gravity="start"
                 android:text="@string/settings"/>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="18dp" android:orientation="horizontal">
@@ -27,12 +29,13 @@
                 <Button android:id="@+id/preset3" style="@style/Preset" android:text="@string/p3" android:contentDescription="@string/p3_label"/>
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="18dp" android:orientation="vertical" android:background="@drawable/surface"
+                android:layout_marginTop="16dp" android:orientation="vertical"
+                android:elevation="2dp" android:background="@drawable/surface"
                 android:paddingStart="14dp" android:paddingEnd="14dp">
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="horizontal" android:gravity="center_vertical"
-                    android:paddingTop="12dp" android:paddingBottom="12dp">
+                    android:paddingTop="10dp" android:paddingBottom="10dp">
                     <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
                         android:gravity="start" android:labelFor="@+id/work" android:textColor="@color/ink"
                         android:text="@string/work_label"/>
@@ -47,7 +50,7 @@
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="horizontal" android:gravity="center_vertical"
-                    android:paddingTop="12dp" android:paddingBottom="12dp">
+                    android:paddingTop="10dp" android:paddingBottom="10dp">
                     <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
                         android:gravity="start" android:labelFor="@+id/rest" android:textColor="@color/ink"
                         android:text="@string/rest_label"/>
@@ -62,7 +65,7 @@
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="horizontal" android:gravity="center_vertical"
-                    android:paddingTop="12dp" android:paddingBottom="12dp">
+                    android:paddingTop="10dp" android:paddingBottom="10dp">
                     <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
                         android:gravity="start" android:labelFor="@+id/rounds" android:textColor="@color/ink"
                         android:text="@string/rounds"/>
@@ -75,16 +78,19 @@
                 </LinearLayout>
             </LinearLayout>
             <TextView android:id="@+id/error" style="@style/Caption" android:text="@string/invalid"
-                android:layout_marginTop="10dp" android:textColor="#AA3011" android:accessibilityLiveRegion="polite"/>
+                android:layout_marginTop="10dp" android:textColor="@color/danger" android:accessibilityLiveRegion="polite"/>
             <CheckBox android:id="@+id/sound" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:minHeight="48dp" android:textSize="16sp" android:text="@string/sound" android:layout_marginTop="12dp"/>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:layout_marginTop="16dp" android:gravity="center_vertical">
+                android:orientation="horizontal" android:layout_marginTop="8dp" android:gravity="center_vertical">
                 <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
                     android:gravity="start" android:text="@string/total"/>
                 <TextView style="@style/Headline" android:id="@+id/total" android:layout_width="wrap_content" android:textSize="26sp"/>
             </LinearLayout>
             <Button style="@style/Primary" android:id="@+id/start" android:layout_marginTop="14dp" android:text="@string/start"/>
+            <Button android:id="@+id/about" android:text="@string/about"
+                style="@style/Secondary" android:layout_marginTop="6dp" android:layout_gravity="center"
+                android:layout_width="wrap_content" android:textSize="15sp"/>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

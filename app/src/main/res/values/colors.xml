@@ -1,11 +1,20 @@
 <resources>
-    <color name="paper">#F5F5EF</color>
-    <color name="ink">#17251F</color>
-    <color name="soft">#52615B</color>
-    <color name="track">#E3E7DF</color>
-    <color name="work">#E54B20</color>
-    <color name="rest">#00846E</color>
+    <color name="paper">#E5F0FB</color>
+    <color name="ink">#132E4E</color>
+    <color name="soft">#405B77</color>
+    <color name="track">#CADDF1</color>
+    <color name="work">#FFAC05</color>
+    <color name="rest">#2275B8</color>
+    <color name="muted">#E9F3FE</color>
+    <color name="highlight">#FAFDFF</color>
+    <color name="chip">#F5FBFF</color>
+    <color name="primary_top">#FFCD38</color>
+    <color name="primary_bottom">#FFB613</color>
+    <color name="primary_ink">#162B44</color>
+    <color name="primary_edge">#FFF3BA</color>
+    <color name="surface_edge">#FFFFFFFF</color>
+    <color name="danger">#9F2B1F</color>
+    <color name="ripple">#30225F9E</color>
+    <color name="badge">#173E68</color>
     <color name="white">#FFFFFF</color>
-    <color name="muted">#E7EBE4</color>
-    <color name="highlight">#FFFFFB</color>
 </resources>

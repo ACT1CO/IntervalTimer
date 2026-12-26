@@ -1,0 +1,18 @@
+<resources>
+    <color name="paper">#101725</color>
+    <color name="ink">#F1F6FF</color>
+    <color name="soft">#BBCCE4</color>
+    <color name="track">#354359</color>
+    <color name="work">#FFC344</color>
+    <color name="rest">#86C5FF</color>
+    <color name="muted">#303E54</color>
+    <color name="highlight">#202C40</color>
+    <color name="chip">#2A384E</color>
+    <color name="primary_top">#EDF3FF</color>
+    <color name="primary_bottom">#C2CDE1</color>
+    <color name="primary_edge">#FFFFFFFF</color>
+    <color name="surface_edge">#32AFCAEF</color>
+    <color name="danger">#FFA69E</color>
+    <color name="ripple">#33CEE5FF</color>
+    <color name="badge">#364760</color>
+</resources>

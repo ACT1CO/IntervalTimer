@@ -9,6 +9,7 @@ import androidx.core.view.WindowInsetsCompat
 // Оставляем место для системных панелей и экранной клавиатуры на всех экранах.
 fun AppCompatActivity.showContent(root: View) {
     enableEdgeToEdge()
+    root.background = SkyBackground(isNight, resources.displayMetrics.density)
     setContentView(root)
     ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
         val bars = insets.getInsets(

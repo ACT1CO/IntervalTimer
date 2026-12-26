@@ -22,10 +22,14 @@ fun main() {
     check(tabata.progress(tabata.phaseAt(10000)!!, 1000) == 500)
     check(tabata.progress(tabata.phaseAt(20000)!!, 1000) == 1000)
     check(tabata.progress(tabata.phaseAt(27000)!!, 1000) == 300)
+    // Шкала индикатора различает соседние кадры в пределах одной секунды.
+    check(tabata.progress(tabata.phaseAt(16)!!, 10_000) == 9_992)
+    check(tabata.progress(tabata.phaseAt(33)!!, 10_000) == 9_983)
+    check(tabata.progress(tabata.phaseAt(20000)!!, 10_000) == 10_000)
     val noRest = Workout(3, 0, 2)
     check(noRest.progress(noRest.phaseAt(3000)!!, 1000) == 1000)
     check(formatTime(Workout(15, 10, 2).duration) == "00:40")
     check(formatTime(3600) == "60:00")
     check(formatTime(Workout(3600, 3600, 99).duration) == "197:00:00")
-    println("PASS 23 checks: duration, phases, validation, zero rest, progress, rounding and time format.")
+    println("PASS 26 checks: duration, phases, validation, zero rest, progress, rounding and time format.")
 }

@@ -1,11 +1,16 @@
 package com.evstigneev.intervaltimer
 
+import android.animation.ValueAnimator
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.inputmethod.InputMethodManager
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.animation.doOnEnd
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import com.evstigneev.intervaltimer.databinding.ActivityMainBinding
@@ -14,15 +19,26 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val prefs by lazy { getPreferences(MODE_PRIVATE) }
 
+    private var transition: ValueAnimator? = null
+    private var night = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setup(null)
+    }
+
+    private fun setup(previous: ActivityMainBinding?) {
+        night = isNight
         binding = ActivityMainBinding.inflate(layoutInflater)
         showContent(binding.root)
         with(binding) {
-            work.setText(prefs.getInt("work", 20).toString())
-            rest.setText(prefs.getInt("rest", 10).toString())
-            rounds.setText(prefs.getInt("rounds", 8).toString())
-            sound.isChecked = prefs.getBoolean("sound", true)
+            work.setText(previous?.work?.text?.toString() ?: prefs.getInt("work", 20).toString())
+            rest.setText(previous?.rest?.text?.toString() ?: prefs.getInt("rest", 10).toString())
+            rounds.setText(previous?.rounds?.text?.toString() ?: prefs.getInt("rounds", 8).toString())
+            sound.isChecked = previous?.sound?.isChecked ?: prefs.getBoolean("sound", true)
+            themeSwitch.setOnClickListener {
+                (application as TempoApp).selectTheme(themeSwitch.isChecked)
+            }
 
             bindStep(work, workMinus, workPlus, R.string.work, 5, Workout.WORK_RANGE)
             bindStep(rest, restMinus, restPlus, R.string.rest, 5, Workout.REST_RANGE)
@@ -34,6 +50,49 @@ class MainActivity : AppCompatActivity() {
             start.setOnClickListener { readPlan()?.let { launchWorkout(it) } }
         }
         updateTotal()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (!::binding.isInitialized || night == isNight) return
+
+        // Две разметки плавно меняют прозрачность. Оба переключателя
+        // показывают один кадр, поэтому диск не раздваивается при движении.
+        transition?.end()
+        val old = binding
+        val from = old.themeSwitch.nightFraction
+        val scroll = old.root.scrollY
+        setup(old)
+        val current = binding
+        val parent = current.root.parent as ViewGroup
+        parent.addView(old.root, 0)
+        old.root.importantForAccessibility = ViewGroup.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        current.root.alpha = 0f
+        current.root.post { current.root.scrollTo(0, scroll) }
+        current.themeSwitch.nightFraction = from
+        val to = if (night) 1f else 0f
+        transition = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 520L
+            interpolator = AccelerateDecelerateInterpolator()
+            addUpdateListener {
+                val t = it.animatedFraction
+                val position = from + (to - from) * t
+                old.themeSwitch.nightFraction = position
+                current.themeSwitch.nightFraction = position
+                current.root.alpha = t
+            }
+            doOnEnd {
+                parent.removeView(old.root)
+                current.root.alpha = 1f
+                current.themeSwitch.nightFraction = to
+            }
+            start()
+        }
+    }
+
+    override fun onDestroy() {
+        transition?.end()
+        super.onDestroy()
     }
 
     private fun bindStep(field: EditText, minus: Button, plus: Button, label: Int, step: Int, range: IntRange) {
