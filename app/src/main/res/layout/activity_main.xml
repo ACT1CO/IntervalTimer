@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@color/paper" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="20dp" android:gravity="center"
@@ -85,35 +85,6 @@
                 <TextView style="@style/Headline" android:id="@+id/total" android:layout_width="wrap_content" android:textSize="26sp"/>
             </LinearLayout>
             <Button style="@style/Primary" android:id="@+id/start" android:layout_marginTop="14dp" android:text="@string/start"/>
-        </LinearLayout>
-
-        <LinearLayout android:id="@+id/session" android:orientation="vertical" android:visibility="gone"
-            android:layout_width="match_parent" android:layout_height="wrap_content">
-            <TextView style="@style/Headline" android:id="@+id/round"/>
-            <FrameLayout android:layout_width="match_parent" android:layout_height="288dp" android:layout_marginTop="32dp">
-                <com.evstigneev.intervaltimer.TimerRing android:id="@+id/ring"
-                    android:layout_width="match_parent" android:layout_height="match_parent"/>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_gravity="center" android:orientation="vertical">
-                    <TextView style="@style/Caption" android:id="@+id/phase" android:textStyle="bold"
-                        android:textColor="@color/ink" android:textSize="21sp"/>
-                    <TextView style="@style/Headline" android:id="@+id/time"
-                        android:fontFamily="sans-serif-medium" android:textStyle="normal" android:textSize="64sp"/>
-                </LinearLayout>
-            </FrameLayout>
-            <TextView style="@style/Caption" android:id="@+id/next" android:layout_marginTop="24dp"/>
-            <Button style="@style/Primary" android:id="@+id/pause" android:layout_marginTop="36dp" android:text="@string/pause"/>
-            <Button style="@style/Secondary" android:id="@+id/stop" android:layout_marginTop="8dp" android:text="@string/stop"/>
-        </LinearLayout>
-
-        <LinearLayout android:id="@+id/result" android:orientation="vertical" android:gravity="center"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone">
-            <ImageView android:layout_width="64dp" android:layout_height="64dp"
-                android:src="@drawable/ic_tempo" android:importantForAccessibility="no"/>
-            <TextView style="@style/Headline" android:layout_marginTop="28dp" android:text="@string/finished"/>
-            <TextView style="@style/Caption" android:id="@+id/details" android:layout_marginTop="20dp" android:lineSpacingExtra="6dp"/>
-            <Button style="@style/Primary" android:id="@+id/again" android:layout_marginTop="44dp" android:text="@string/again"/>
-            <Button style="@style/Secondary" android:id="@+id/edit" android:layout_marginTop="8dp" android:text="@string/edit"/>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

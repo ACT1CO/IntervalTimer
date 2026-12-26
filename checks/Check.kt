@@ -15,5 +15,17 @@ fun main() {
     check(runCatching { Workout(0, 10, 8) }.isFailure)
     check(runCatching { Workout(1, 3601, 8) }.isFailure)
     check(runCatching { Workout(1, 0, 100) }.isFailure)
-    println("PASS 13 checks: duration, phase transitions, last interval, zero rest, single round, upper and lower bounds.")
+    // Остаток округляется вверх, а кольцо перезаполняется в начале каждой фазы.
+    check(tabata.phaseAt(19999)!!.remainingSeconds == 1)
+    check(tabata.phaseAt(1000)!!.remainingSeconds == 19)
+    check(tabata.progress(tabata.phaseAt(0)!!, 1000) == 1000)
+    check(tabata.progress(tabata.phaseAt(10000)!!, 1000) == 500)
+    check(tabata.progress(tabata.phaseAt(20000)!!, 1000) == 1000)
+    check(tabata.progress(tabata.phaseAt(27000)!!, 1000) == 300)
+    val noRest = Workout(3, 0, 2)
+    check(noRest.progress(noRest.phaseAt(3000)!!, 1000) == 1000)
+    check(formatTime(Workout(15, 10, 2).duration) == "00:40")
+    check(formatTime(3600) == "60:00")
+    check(formatTime(Workout(3600, 3600, 99).duration) == "197:00:00")
+    println("PASS 23 checks: duration, phases, validation, zero rest, progress, rounding and time format.")
 }

@@ -1,7 +1,11 @@
 <resources>
     <string name="app_name">Темп</string>
-    <string name="about">О приложении</string>
-    <string name="credits">Интервальный таймер для тренировок\n\nАвторы\nЕлизавета Быстрицкая и Павел Евстигнеев\n\nНастройте длительность работы, перерывов и число кругов. После последнего круга отдых не добавляется. При сворачивании приложения отсчёт ставится на паузу.</string>
+    <string name="about">Об авторах</string>
+    <string name="description">«Темп» — интервальный таймер\nдля тренировок Табата и HIIT</string>
+    <string name="author_one">Елизавета Быстрицкая</string>
+    <string name="author_two">Павел Евстигнеев</string>
+    <string name="guide">Задайте время работы и отдыха, затем выберите число кругов. После последнего круга отдых не добавляется.</string>
+    <string name="back_to_settings">К настройкам</string>
     <string name="settings">Настройка тренировки</string>
     <string name="work">Работа</string>
     <string name="rest">Отдых</string>
@@ -17,10 +21,10 @@
     <string name="start">Начать тренировку</string>
     <string name="pause">Пауза</string>
     <string name="resume">Продолжить</string>
-    <string name="stop">Завершить досрочно</string>
-    <string name="confirm_stop">Завершить тренировку?</string>
-    <string name="stop_info">Вы вернётесь к настройкам. Текущий отсчёт будет сброшен.</string>
-    <string name="yes">Завершить</string>
+    <string name="reset">Сбросить таймер</string>
+    <string name="confirm_reset">Сбросить таймер?</string>
+    <string name="reset_info">Текущий отсчёт сбросится. Параметры тренировки сохранятся для нового старта.</string>
+    <string name="confirm">Сбросить</string>
     <string name="round">Круг %1$d из %2$d</string>
     <string name="next">Далее — %1$s, %2$s</string>
     <string name="last">Последний интервал</string>
